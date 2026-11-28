@@ -283,7 +283,7 @@ export function LiveChatThread({
                 key={chip}
                 type="button"
                 onClick={() => handleSend(chip)}
-                className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 whitespace-nowrap text-white/80 transition hover:border-[#FF5722]/50 hover:bg-white/10 active:scale-95"
+                className="rounded-full border border-amber-500/30 bg-white/5 px-3.5 py-1.5 whitespace-nowrap text-white transition hover:border-amber-500/50 hover:bg-white/10 active:scale-95"
               >
                 {chip}
               </button>
@@ -297,7 +297,7 @@ export function LiveChatThread({
           <div className="flex items-center gap-1 text-white/60">
             <button
               type="button"
-              className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-white/10 hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-white/10 hover:text-amber-400"
               aria-label="Attach photo"
             >
               <ImageIcon className="h-5 w-5" />
@@ -311,10 +311,10 @@ export function LiveChatThread({
             </button>
             <button
               type="button"
-              className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-white/10 hover:text-amber-400"
+              className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-white/10 hover:text-purple-400"
               aria-label="Send gift"
             >
-              <Gift className="h-5 w-5" />
+              <Gift className="h-5 w-5 bg-purple-500/20 rounded-full p-1" />
             </button>
           </div>
 

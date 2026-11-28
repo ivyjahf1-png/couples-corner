@@ -751,7 +751,7 @@ export async function getRecentMoments(
       // see resolveStoredMediaUrl below.
       mediaUrl: resolveStoredMediaUrl(supabase, row.media_url),
       mediaType: row.media_type,
-      previewUrl: row.preview_url ?? null,
+      previewUrl: undefined,
       authorName: author?.displayName ?? null,
       authorAvatarUrl: author?.avatarUrl ?? null,
       createdAt: row.created_at,

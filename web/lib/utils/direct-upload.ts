@@ -264,8 +264,7 @@ export async function uploadFileDirect(
       storagePath: path,
       mediaType,
       publicUrl: client.storage.from(bucket).getPublicUrl(path).data.publicUrl,
-      previewUrl: mediaType === "video" ? generateVideoPreview(path) : null,
-    };
+      previewUrl: mediaType === "video" ? await generateVideoPreview(path) : null,    };
   } catch (error) {
     // The XHR path rejects with an Error carrying a numeric `status` when the
     // server responds; a bare transport failure has none. describeStorageError

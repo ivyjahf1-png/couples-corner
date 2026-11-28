@@ -66,7 +66,12 @@ export function GameScreen({ game }: { game: CatalogGame }) {
         style={{ background: `linear-gradient(160deg, ${game.accent}33, #0f172a)` }}
       >
         <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col justify-center p-3">
-          <LocalGameRunner engine={game.engine} balance={balance} onWin={(n) => applyDelta(n)} onLose={(n) => applyDelta(-n)} />
+          <LocalGameRunner
+            engine={game.engine as "ludo" | "custom" | "corner-star-ludo"}
+            playerCount="2"
+            onGameStart={() => undefined}
+            stake={0}
+          />
         </div>
       </div>
     </div>

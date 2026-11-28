@@ -1,12 +1,10 @@
 import "server-only";
-
-import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseServerClient } from "../supabase/server";
 import { recordAudit, recordAuditBestEffort } from "./audit";
 import { validateMediaFile } from "@/lib/utils/media-upload";
 import { scanMessage, addRiskSignal } from "./safety";
 import type { ProfilePhoto, UserProfile, User } from "@/lib/models/user";
 import type { ProfileVisibility } from "@/lib/models";
-import { computeProfileCompletion, type ProfileCompletion } from "@/lib/utils/profile-completion";
 
 export interface ProfileUpdateInput {
   displayName?: string;
@@ -192,9 +190,6 @@ export function profileUpdateFromInput(input: ProfileUpdateInput): Record<string
   if (input.discoverable !== undefined) updates.discoverable = input.discoverable;
   return updates;
 }
-
-export type { ProfileCompletion };
-export { computeProfileCompletion };
 
 export async function ensureStorageBucket(
   supabase: Awaited<ReturnType<typeof getSupabaseServerClient>>,

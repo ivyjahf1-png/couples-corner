@@ -45,9 +45,10 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const formData = await request.formData();
+  const formData = (await request.formData()) as unknown as {
+  get(name: string): File | string | null;
+};
     const file = formData.get("file");
-
     if (!file || !(file instanceof File) || file.size === 0) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }

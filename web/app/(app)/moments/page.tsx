@@ -4,7 +4,7 @@ import { getOwnProfile } from "../../../lib/server/profiles";
 import { getRecentMoments } from "../../../lib/server/tasks";
 import type { MomentView } from "../../../lib/moments";
 import { MomentCard } from "../../../components/app/MomentCard";
-import { MomentsUploadFab } from "../../../components/app/MomentsUploadFab";
+import { MomentExploreGrid } from "../../../components/app/MomentExploreGrid";
 
 export default async function MomentsPage() {
   const session = await requireUser();
@@ -52,7 +52,7 @@ export default async function MomentsPage() {
           </div>
         )}
 
-        <section className="flex-1 flex-col gap-3">
+        <section className="flex-1 flex-col gap-3 px-4">
           <h2 className="text-lg font-semibold">Goal-driven dating</h2>
 
           {videos.length === 0 ? (
@@ -60,26 +60,18 @@ export default async function MomentsPage() {
               No video moments yet. Add one with the + button below.
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-4">
-              {otherVideos.map((video) => (
-                <div
-                  key={video.id}
-                  className="rounded-2xl bg-gradient-to-b from-[#2a1a40] to-[#1f1a32] p-4"
-                >
-                  <Link
-                    href={`/moments/view?moment=${video.id}`}
-                    className="block cursor-pointer"
-                  >
-                    <MomentCard post={video} />
-                  </Link>
-                </div>
-              ))}
-            </div>
+            <MomentExploreGrid moments={otherVideos} />
           )}
         </section>
       </div>
 
-      <MomentsUploadFab />
+      <Link
+        href="/moments/upload"
+        aria-label="Upload a moment"
+        className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-white text-3xl font-light text-black shadow-lg"
+      >
+        +
+      </Link>
     </div>
   );
 }

@@ -17,12 +17,16 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["./*"],
-      "@lib/*": ["./lib/*"],
-      "@components/*": ["./components/*"]
+  "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "@lib/*": [
+        "./lib/*"
+      ],
+      "@components/*": [
+        "./components/*"
+      ]
     },
     "plugins": [
       {
@@ -32,9 +36,11 @@
   },
   "include": [
     "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    "**/*.mts",
+    "*/.ts",
+    "*/.tsx",
+    "*/.mts",
+    ".next/types/*/.ts",
+    ".next/dev/types/*/.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
