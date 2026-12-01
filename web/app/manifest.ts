@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { THEME_COLORS } from "@/lib/theme";
+import { THEME_COLORS } from "../lib/theme";
 
 /**
  * PWA web app manifest (Next.js App Router file convention → /manifest.webmanifest).

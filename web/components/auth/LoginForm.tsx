@@ -52,6 +52,9 @@ export function LoginForm() {
 
       const supabase = getSupabaseClient();
 
+      // Log the Supabase URL being used for debugging
+      console.debug("[Login] Using Supabase URL:", process.env.NEXT_PUBLIC_SUPABASE_URL);
+
       const { data, error: err } = await supabase.auth.signInWithPassword({ email, password });
 
       if (err) {
@@ -118,14 +121,15 @@ export function LoginForm() {
       router.refresh();
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : "Failed to sign in. Please try again.";
-      console.error("[Login] Unexpected error:", err);
+      console.error("[Login] Unexpected error at", process.env.NEXT_PUBLIC_SUPABASE_URL, ":", err);
 
-      if (err instanceof Error && err.message.includes("Supabase not configured")) {
+      const originalError = err instanceof Error ? err : new Error(String(err));
+      if (originalError.message.includes("Failed to fetch") || originalError.message.includes("Network error")) {
         setError("Authentication is not configured. Please contact support.");
-      } else if (err instanceof TypeError) {
-        setError("Network error. Please check your internet connection and try again.");
+      } else if (originalError.message.includes("Invalid login") || originalError.message.includes("Invalid credentials")) {
+        setError("Invalid email or password. Please check your credentials and try again.");
       } else {
-        setError(errorMessage);
+        setError(originalError.message || "Failed to sign in. Please try again.");
       }
 
       setLoading(false);
