@@ -66,11 +66,11 @@ export default async function MomentsPage() {
       </div>
 
       <Link
-        href="/moments/upload"
-        aria-label="Upload a moment"
-        className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-white text-3xl font-light text-black shadow-lg"
+        href="/task/upload-moment"
+        aria-label="Upload a new video moment"
+        className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-purple-600 text-white shadow-xl transition hover:bg-purple-500 focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2"
       >
-        +
+        <Plus className="h-6 w-6" />
       </Link>
     </div>
   );
