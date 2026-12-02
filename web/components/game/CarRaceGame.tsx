@@ -180,6 +180,12 @@ export function CarRaceGame({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    // Initial resize force — ensure canvas paints immediately on mount
+    // even if the container dimensions aren't settled yet.
+    const r = canvas.getBoundingClientRect();
+    canvas.width = Math.max(320, Math.floor(r.width));
+    canvas.height = Math.max(240, Math.floor(r.height));
+
     let raf = 0;
     const resize = () => {
       const r = canvas.getBoundingClientRect();

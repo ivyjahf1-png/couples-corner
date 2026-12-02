@@ -3,11 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Noble Status — Couple's Corner",
-  description: "Your noble tier, XP progress, and perks",
-};
-
 const MOCK_TIERS = [
   { name: "Baron", level: 1, xp: 0, xpToNext: 1000, color: "purple" },
   { name: "Duke", level: 2, xp: 1500, xpToNext: 1500, color: "purple" },

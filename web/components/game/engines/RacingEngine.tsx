@@ -235,8 +235,14 @@ export function RacingEngine({
 
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Ensure canvas has initial dimensions — resize if container is 0x0
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    // Initial resize force — ensure canvas paints immediately on mount
+    const r = canvas.getBoundingClientRect();
+    canvas.width = Math.max(320, Math.floor(r.width));
+    canvas.height = Math.max(240, Math.floor(r.height));
 
     let lastTime = performance.now();
 

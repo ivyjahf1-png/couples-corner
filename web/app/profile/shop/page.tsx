@@ -3,11 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 
-export const metadata = {
-  title: "Virtual Store — Couple's Corner",
-  description: "Shop gifts, profile frames, and boosts",
-};
-
 const MOCK_CATEGORIES = ["Gifts", "Profile Frames", "Boosts"];
 
 const MOCK_ITEMS = [

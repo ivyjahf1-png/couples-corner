@@ -1,12 +1,13 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Avatar } from "@/components/app/Avatar";
 import { CopyIdButton } from "@/components/profile/CopyIdButton";
 import { ProfileIcon, type ProfileIconName } from "@/components/profile/ProfileIcon";
+import { div, ul } from "framer-motion/m";
 
 /**
  * THE PROFILE SCREEN ("Me").
  *
- * Ã¢â€â‚¬Ã¢â€â‚¬ THE LAYOUT RULE THIS FILE EXISTS TO ENFORCE Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+ * â”€â”€ THE LAYOUT RULE THIS FILE EXISTS TO ENFORCE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * There are exactly FOUR surfaces on this screen, and the space between them is
  * owned by ONE `gap` on the root column. Nothing nests a second `gap` around a
  * section, and no section carries its own outer margin.
@@ -39,8 +40,8 @@ import { ProfileIcon, type ProfileIconName } from "@/components/profile/ProfileI
  */
 
 /**
- * The menu rows that close the card: Badge Ã‚Â· Certification Ã‚Â· Customer service Ã‚Â·
- * User feedback Ã‚Â· Settings.
+ * The menu rows that close the card: Badge Â· Certification Â· Customer service Â·
+ * User feedback Â· Settings.
  *
  * ONE SHAPE FOR ALL FIVE, and every row goes through the same JSX (see the
  * `MENU_ROWS.map` below). Five hand-copied blocks is how a list like this drifts:
@@ -49,7 +50,7 @@ import { ProfileIcon, type ProfileIconName } from "@/components/profile/ProfileI
  * them from one array makes that class of bug impossible to write.
  *
  * `status` is OPTIONAL and renders nothing when absent. Certification is the only
- * row that has one ("Uncertified") Ã¢â‚¬â€ it is the only row whose value is a state
+ * row that has one ("Uncertified") â€” it is the only row whose value is a state
  * the member can act on, so it is the only one where the answer belongs beside
  * the chevron rather than one tap away.
  *
@@ -77,7 +78,7 @@ const STATUS_TONE_CLASS: Record<NonNullable<MenuRow["statusTone"]>, string> = {
 };
 
 const MENU_ROWS: MenuRow[] = [
-  /* Achievements/badges. `/badge` is the profileâ€™s own badge manager:
+  /* Achievements/badges. `/badge` is the profile’s own badge manager:
      the equipped frame, the badge slots and the owned-badge tray in one
      place. `/aristocracy` stays the rank ladder, so the two concepts no
      longer share a single destination. */
@@ -93,7 +94,7 @@ const MENU_ROWS: MenuRow[] = [
     status: "Uncertified",
     statusTone: "warn",
   },
-  /* `/support` is the dedicated customer-service chat screen â€” a real,
+  /* `/support` is the dedicated customer-service chat screen — a real,
      routed destination, replacing the mailto: fallback this row used to
      carry. */
   { label: "Customer service", href: "/support", icon: "support" },
@@ -117,12 +118,12 @@ export interface ProfileScreenData {
   /** Stable member id, used for navigation and as the internal fallback ID. */
   uid: string;
   /**
-   * The member's PERMANENT public code â€” two digits + four letters, e.g.
+   * The member's PERMANENT public code — two digits + four letters, e.g.
    * `21ATZE` (migration 032/042). This is the ID shown on the header and the
    * code carried by the invite link.
    *
    * It is NOT the Supabase UUID. The UUID is an internal key: it is long, it
-   * leaks nothing useful, and nothing in the referral funnel accepts it â€”
+   * leaks nothing useful, and nothing in the referral funnel accepts it —
    * `resolveUserCode` matches strictly against `^\d{2}[A-Z]{4}$`. Displaying the
    * code instead is therefore both cleaner AND the only value a member can
    * actually share. Null when the database has not minted one yet, in which
@@ -150,7 +151,7 @@ export interface ProfileScreenData {
 
 }
 
-/** "vip2" Ã¢â€ â€™ "VIP2"; "free" Ã¢â€ â€™ null so the VIP tile can show its empty state. */
+/** "vip2" â†’ "VIP2"; "free" â†’ null so the VIP tile can show its empty state. */
 function vipLabel(tier: string): string | null {
   const match = /^vip\s*(\d+)$/i.exec(tier.trim());
   return match ? `VIP${match[1]}` : null;
@@ -166,7 +167,7 @@ function vipLabel(tier: string): string | null {
  * two bands stay a straight edge instead of poking out past the radius.
  */
 /**
- * THE SHARED SURFACE Ã¢â‚¬â€ one radius, one fill, one border, one shadow.
+ * THE SHARED SURFACE â€” one radius, one fill, one border, one shadow.
  *
  * DARK PURPLE GLASS over the navy-to-plum canvas ramp, with a hairline at
  * white/[0.08] and a shadow that is nearly black. A solid bg-white here is what
@@ -176,7 +177,7 @@ function vipLabel(tier: string): string | null {
  *
  * WHY THE FILL IS A TRANSLUCENT DEEP PURPLE, NOT 4% WHITE. The old value was
  * `bg-white/[0.04]`, which lifts any backdrop uniformly and therefore reads as a
- * grey wash rather than as glass â€” on a canvas that is itself a navy-to-plum
+ * grey wash rather than as glass — on a canvas that is itself a navy-to-plum
  * gradient it desaturated the whole screen. `bg-[#2A2438]/55` is the brand purple
  * at 55% alpha, so the gradient STILL SHOWS THROUGH the card while the card keeps
  * its own hue. That is what glassmorphism actually means: not "lighter", but
@@ -187,7 +188,7 @@ function vipLabel(tier: string): string | null {
  * against the deep top, too opaque and the whole screen flattens into one tone.
  *
  * THE BORDER CARRIES THE SEPARATION when the fill alone is too subtle, which is
- * why `border-white/[0.08]` is not omitted â€” and 0.08 rather than the old
+ * why `border-white/[0.08]` is not omitted — and 0.08 rather than the old
  * 0.10, which on a purple fill read as a visible outline rather than a hairline.
  *
  * `overflow-hidden` stays part of the token: it is what lets a hairline `border-t`
@@ -209,7 +210,7 @@ const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F0C1B]";
 
 /**
- * THE BRAND ORANGE Ã¢â‚¬â€ the app's single accent, and the only colour on this screen
+ * THE BRAND ORANGE â€” the app's single accent, and the only colour on this screen
  * that is allowed to be saturated.
  *
  * `#FF7A00` rather than the Tailwind `amber-*` ramp this screen used to be built
@@ -223,7 +224,7 @@ const FOCUS =
  * far more strongly, which is why the tiles keep dark text rather than going
  * white-on-orange (that pairing is only ~2.6:1 and fails).
  *
- * `#C2410C` is the gradient's deep stop Ã¢â‚¬â€ the same value as `--brand-800`, so the
+ * `#C2410C` is the gradient's deep stop â€” the same value as `--brand-800`, so the
  * ramp terminates on a colour the app already ships rather than an invented one.
  */
 const ORANGE = "#FF7A00";
@@ -267,7 +268,7 @@ export function ProfileHeader({ name }: { name: string }) {
   void name;
   return (
     <div className="relative flex h-14 items-center justify-between border-b border-white/10 bg-[#0F0C1B]/80 backdrop-blur-md px-3">
-      {/* Back button â€” returns to the previous tab/screen. */}
+      {/* Back button — returns to the previous tab/screen. */}
       <Link
         href="/"
         aria-label="Back"
@@ -276,7 +277,7 @@ export function ProfileHeader({ name }: { name: string }) {
         <ProfileIcon name="chevron-right" className="h-5 w-5 rotate-180" />
       </Link>
 
-      {/* Fixed title "Profile" â€” never the personal username. */}
+      {/* Fixed title "Profile" — never the personal username. */}
       <h1 className="pointer-events-none absolute left-1/2 top-1/2 max-w-[55%] -translate-x-1/2 -translate-y-1/2 truncate text-center text-base font-bold text-white">Profile</h1>
 
       {/* Right-hand actions: scan + settings. */}
@@ -315,7 +316,7 @@ export function ProfileScreen({ data }: { data: ProfileScreenData }) {
     <div className="flex flex-col gap-3 pb-2">
 
       {/* ================================================================ *
-       * SURFACE 1 Ã¢â‚¬â€ identity and stats, ONE card.
+       * SURFACE 1 â€” identity and stats, ONE card.
        *
        * The profile row and the stat bar are separated by `border-t`, NOT by a
        * gap. That single change is what stops them reading as two boxes: they
@@ -335,7 +336,7 @@ export function ProfileScreen({ data }: { data: ProfileScreenData }) {
           <div className="min-w-0 flex-1">
             {/* THE NAME WRAPS TO TWO LINES RATHER THAN TRUNCATING. `truncate`
                 produced "Greg Willia..." on a narrow phone, which looks like a
-                rendering bug rather than a deliberate abbreviation Ã¢â‚¬â€ and a member
+                rendering bug rather than a deliberate abbreviation â€” and a member
                 cannot recognise a cut-off name on a profile whose entire purpose is
                 showing who they are talking to.
 
@@ -348,7 +349,7 @@ export function ProfileScreen({ data }: { data: ProfileScreenData }) {
               <p className="line-clamp-2 min-w-0 break-words text-lg font-bold leading-tight text-white">
                 {data.name}
               </p>
-              {/* A null tier renders nothing rather than a "VIP0" pill Ã¢â‚¬â€ "VIP0"
+              {/* A null tier renders nothing rather than a "VIP0" pill â€” "VIP0"
                   would read as a rank the member had earned. */}
               {vip ? (
                 <span
@@ -365,7 +366,7 @@ export function ProfileScreen({ data }: { data: ProfileScreenData }) {
             </div>
             {/* THE SHARED PUBLIC ID, six characters, not the raw UUID. It is the
                 value the member reads out to a friend to be found by, and it is
-                the same code the invite link below carries â€” so what is copied
+                the same code the invite link below carries — so what is copied
                 here and what is shared there can never disagree. */}
             <CopyIdButton value={shortId} />
           </div>
@@ -412,7 +413,7 @@ export function ProfileScreen({ data }: { data: ProfileScreenData }) {
               </Link>
             ) : (
               /* Friends and Followers have no dedicated list screen in this app. A
-                 non-interactive cell is deliberate Ã¢â‚¬â€ `href="#"` would look
+                 non-interactive cell is deliberate â€” `href="#"` would look
                  tappable and do nothing. */
               <div
                 key={stat.label}
@@ -425,7 +426,7 @@ export function ProfileScreen({ data }: { data: ProfileScreenData }) {
         </div>
       </section>
 {/* ================================================================ *
-       * SURFACE 2 Ã¢â‚¬â€ wallet and VIP, flush side by side.
+       * SURFACE 2 â€” wallet and VIP, flush side by side.
        *
        * Equal height comes from BOTH tiles carrying the same `h-[88px]`, not
        * from `items-stretch` (which would stretch content inside them and leave
@@ -434,7 +435,7 @@ export function ProfileScreen({ data }: { data: ProfileScreenData }) {
        * ================================================================ */}
       <div className="grid grid-cols-1 gap-3">
         {/* Coin balance. GLASS like every other surface, with the brand orange
-            reserved for the coin DISC alone â€” so the balance reads as white
+            reserved for the coin DISC alone — so the balance reads as white
             primary type with an accent beside it, and the page gradient still
             shows through the tile.
 
@@ -493,27 +494,27 @@ export function ProfileScreen({ data }: { data: ProfileScreenData }) {
 
 
        {/* ================================================================ *
-       * SURFACE 4 Ã¢â‚¬â€ games, quick actions and the two list rows, ONE card.
+       * SURFACE 4 â€” games, quick actions and the two list rows, ONE card.
        *
        * This is where the "lonely boxes" were worst: six separately-bordered
        * cards in a column, each with its own radius and shadow, reading as
        * unrelated fragments. They are now three BANDS of a single surface:
        *
        *     band 1  Recommended Games
-       *     Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ hairline Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
-       *     band 2  Tasks Ã‚Â· Income Ã‚Â· Store Ã‚Â· Aristocracy
-       *     Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ hairline Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
-       *     band 3  Bag Ã‚Â· Level
+       *     â”€â”€â”€â”€â”€â”€â”€ hairline â”€â”€â”€â”€â”€â”€â”€
+       *     band 2  Tasks Â· Income Â· Store Â· Aristocracy
+       *     â”€â”€â”€â”€â”€â”€â”€ hairline â”€â”€â”€â”€â”€â”€â”€
+       *     band 3  Bag Â· Level
        *
        * `border-t` on bands 2 and 3, `divide-y` inside band 3. No margins
        * between them anywhere.
        * ================================================================ */}
       <section aria-label="Features" className={SURFACE}>
-        {/* Band 1 â€” Recommended Games. A 4-up grid of the first four catalog
+        {/* Band 1 — Recommended Games. A 4-up grid of the first four catalog
             entries (see GAMES above), not a scroll rail: four tiles fill one
             row exactly, so a rail would clip the fourth and imply content that
             does not exist. Each tile is a real `<Link>` into the Arcade runner
-            at `/games/<id>` â€” the same catalog-driven flow the Game Center uses â€”
+            at `/games/<id>` — the same catalog-driven flow the Game Center uses —
             so the row maps directly off `data/games.json` and follows it when the
             catalog changes. */}
         <div className="px-4 pb-4 pt-4">
@@ -532,86 +533,61 @@ export function ProfileScreen({ data }: { data: ProfileScreenData }) {
               It is a containment fix, not a layout change: the 3-up grid is kept
               deliberately, because with exactly three titles a scroll rail would
               clip the last AND imply content that does not exist. */}
-          <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 gap-4 my-3">
-            <li className=\"md:col-span-2\">
-              <Link
-                href={`/#feature-viewed`}
-                aria-label="Viewed"
-                className={`relative flex flex-col items-center gap-2 rounded-xl border bg-white/[0.05] backdrop-blur-md border-white/[0.08] bg-[#2A2438]/55 p-4 text-center transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible-ring-2 focus-visible-ring-2 focus-visible-ring-[38bdf8]/40 ${FOCUS}`}>\n                <span className=\"flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/[0.05] bg-white/[0.05] drop-shadow-lg\">\n                  <ProfileIcon name=\"eye\" className=\"h-6 w-6 text-[38bf8]\" />\n                </span>\n                <span className=\"text-xs font-medium text-white leading-none\">Viewed</span>\n              </Link>\n            </li>\n            <li>\n              <Link\n                href={`/#feature-shop`}\n                aria-label=\"Shop\"\n                className={`relative flex flex-col items-center gap-2 rounded-xl border bg-white/[0.05] backdrop-blur-md border-purple-500/40 bg-[#2A2438]/55 p-4 text-center transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible-ring-2 focus-visible-ring-2 focus-visible-ring-[c084fc]/40 ${FOCUS}`}>\n                <span className=\"flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/[0.05] bg-white/[0.05] drop-shadow-lg\">\n                  <ProfileIcon name=\"store\" className=\"h-6 w-6 text-[c084fc]\" />\n                </span>\n                <span className=\"text-xs font-medium text-white leading-none\">Shop</span>\n              </Link>\n            </li>\n            <li>\n              <Link\n                href={`/#feature-offer`}\n                aria-label=\"Offer\"\n                className={`relative flex flex-col items-center gap-2 rounded-xl border bg-white/[0.05] backdrop-blur-md border-amber-500/40 bg-[#2A2438]/55 p-4 text-center transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible-ring-2 focus-visible-ring-[fbbf24]/40 ${FOCUS}`}>\n                <span className=\"flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/[0.05] bg-white/[0.05] drop-shadow-lg\">\n                  <ProfileIcon name=\"bag\" className=\"h-6 w-6 text-[fbbf24]\" />\n                </span>\n                <span className=\"text-xs font-medium text-white leading-none\">Offer</span>\n              </Link>\n            </li>\n            <li>\n              <Link\n                href={`/#feature-create-room`}\n                aria-label=\"Create room\"\n                className={`relative flex flex-col items-center gap-2 rounded-xl border bg-white/[0.05] backdrop-blur-md border-emerald-500/40 bg-[#2A2438]/55 p-4 text-center transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible-ring-2 focus-visible-ring-2 focus-visible-ring-[34d399]/40 ${FOCUS}`}>\n                <span className=\"flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/[0.05] bg-white/[0.05] drop-shadow-lg\">\n                  <ProfileIcon name=\"gamepad\" className=\"h-6 w-6 text-[34d399]\" />\n                </span>\n                <span className=\"text-xs font-medium text-white leading-none\">Create room</span>\n              </Link>\n            </li>\n            <li>\n              <Link\n                href={`/#feature-noble`}\n                aria-label=\"Noble\"\n                className={`relative flex flex-col items-center gap-2 rounded-xl border bg-white/[0.05] backdrop-blur-md border-purple-500/40 bg-[#2A2438]/55 p-4 text-center transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible-ring-2 focus-visible-ring-2 focus-visible-ring-[a855f7]/40 ${FOCUS}`}>\n                <span className=\"flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/[0.05] bg-white/[0.05] drop-shadow-lg\">\n                  <ProfileIcon name=\"diamond\" className=\"h-6 w-6 text-[a855f7]\" />\n                </span>\n                <span className=\"text-xs font-medium text-white leading-none\">Noble</span>\n              </Link>\n            </li>\n          </ul>
-              <li key={feature.label}>
+          <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
+            {FEATURES.map((feature) => (
+              <li key={feature.label} className="min-w-0">
                 <Link
-                  href={`/#feature-${feature.label.toLowerCase().replace(/\s+/g, "-")}`}
+                  href={`/profile/${feature.label.toLowerCase().replace(/\s+/g, "-")}`}
                   aria-label={feature.label}
-                  className={`flex flex-col items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#2A2438]/55 p-3 text-center transition hover:bg-white/[0.06] hover:border-[#8B5CF6]/40 ${FOCUS}`}
+                  className={`relative flex flex-col items-center gap-2 rounded-xl border border-white/[0.08] bg-[#2A2438]/55 p-4 text-center transition hover:bg-white/[0.06] ${FOCUS}`}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.06] bg-white/[0.06] text-[#8B5CF6]">
-                    <ProfileIcon name={feature.icon} className="h-5 w-5" />
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/[0.05] bg-white/[0.05] drop-shadow-lg">
+                    <ProfileIcon name={feature.icon} className="h-6 w-6 text-[#38bdf8]" />
                   </span>
-                  <span className="text-xs font-medium text-white leading-none">
+                  <span className="text-xs font-medium leading-none text-white">
                     {feature.label}
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
 
-        {/* MENU ROWS â€” Badge, Certification, Customer service, User feedback,
-            Settings.
-
-            WHY THESE ARE IN THE *SAME* `<ul>` AND NOT A NEW ONE. This is the whole
-            point of the band: `divide-y` rules BETWEEN rows only, so adding rows
-            here means each is separated from its neighbour by exactly one
-            hairline. Starting a second `<ul>` â€” or a second `<section>` â€” would
-            put a `border-t` from the new container directly against the last
-            `divide-y` rule of this one, producing a visibly DOUBLED line where
-            the two meet. One list is also why the card has no isolated boxes:
-            `SURFACE` above carries the radius and `overflow-hidden`, so every row
-            added to this list is automatically clipped by the card's own radius.
-
-            THE ICON TILE. Every chip comes from the single `ICON_CHIP` token above, so
-            the column of chips reads as one system down the whole card rather than as
-            "the first two rows are styled and the rest are not". Each row reuses the
-            identical markup via the shared `MENU_ROWS` map below rather than five
-            hand-copied blocks â€” which is what previously let a row drift out of step
-            with its neighbours. */}
-        <ul className="mt-0">
-          {MENU_ROWS.map((row) => (
-            <li key={row.label} className="border-t border-white/[0.08]">
-              <Link
-                href={row.href}
-                className={`flex items-center gap-3 px-4 py-3 transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF7A00] focus-visible:ring-offset-0 ${FOCUS}`}
-              >
-                <span className={ICON_CHIP}>
-                  <ProfileIcon name={row.icon} className="h-5 w-5" />
-                </span>
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
-                  {row.label}
-                </span>
-                {/* INLINE INDICATOR, before the chevron. `shrink-0` keeps the
-                    chevron pinned right no matter how long the status text is; the
-                    label above is `flex-1 truncate`, so a long translation of either
-                    text ellipsizes instead of pushing the chevron off the card. */}
-                {row.status ? (
-                  <span
-                    className={`shrink-0 text-xs font-semibold ${
-                      STATUS_TONE_CLASS[row.statusTone ?? "warn"]
-                    }`}
-                  >
-                    {row.status}
+          {/* MENU ROWS — Badge, Certification, Customer service, User feedback,
+              Settings. */}
+          <ul className="mt-0">
+            {MENU_ROWS.map((row: MenuRow) => (
+              <li key={row.label} className="border-t border-white/[0.08]">
+                <Link
+                  href={row.href}
+                  className={`flex items-center gap-3 px-4 py-3 transition hover:bg-white/[0.06] ${FOCUS}`}
+                >
+                  <span className={ICON_CHIP}>
+                    <ProfileIcon name={row.icon} className="h-5 w-5" />
                   </span>
-                ) : null}
-                <ProfileIcon name="chevron-right" className="h-4 w-4 shrink-0 text-[#A09AB0]/60" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
+                    {row.label}
+                  </span>
+                  {row.status ? (
+                    <span
+                      className={`shrink-0 text-xs font-semibold ${
+                        STATUS_TONE_CLASS[
+                          (row.statusTone ?? "warn") as keyof typeof STATUS_TONE_CLASS
+                        ]
+                      }`}
+                    >
+                      {row.status}
+                    </span>
+                  ) : null}
+                  <ProfileIcon
+                    name="chevron-right"
+                    className="h-4 w-4 shrink-0 text-[#A09AB0]/60"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </div>
   );
 }
-
-
-
-
-

@@ -1,10 +1,7 @@
+"use client";
+
 import Link from "next/link";
 import { useState } from "react";
-
-export const metadata = {
-  title: "Create Room — Couple's Corner",
-  description: "Set up a live or audio room",
-};
 
 export default function CreateRoomPage() {
   const [roomTitle, setRoomTitle] = useState("");
