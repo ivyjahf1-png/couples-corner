@@ -1,11 +1,8 @@
 ﻿"use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, MoreHorizontal, Play, Pause, CheckCircle2 } from "lucide-react";
-import { ProfileChatButton, ProfileFollowButton } from "@/components/profile/PublicProfileActions";
-import { CopyIdButton } from "@/components/profile/CopyIdButton";
-import { usePresence } from "@/lib/hooks/usePresence";
-import { isPresenceOnline } from "@/lib/presence";
+import { ArrowLeft, MoreHorizontal, Play, Pause, CheckCircle2, Copy, Check } from "lucide-react";
+import { ProfileChatButton, ProfileFollowButton } from "./PublicProfileActions";
 
 export interface PublicProfilePhoto {
   key: string;
@@ -55,6 +52,32 @@ const TONES = [
   "bg-rose-100 text-rose-900 border-rose-200",
 ];
 
+function CopyIdButton({ value, label }: { value: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copyId() {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copyId}
+      aria-label={`Copy ${label}`}
+      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-white/70 transition hover:border-white/20 hover:text-white"
+    >
+      <span>{copied ? "Copied" : label}</span>
+      {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+    </button>
+  );
+}
+
 export function UserProfileView({ view }: { view: PublicProfileView }) {
   const router = useRouter();
   const [tab, setTab] = useState<"About Me" | "Honor" | "Relation">("About Me");
@@ -65,10 +88,7 @@ export function UserProfileView({ view }: { view: PublicProfileView }) {
   const [statusPlaying, setStatusPlaying] = useState(false);
   const statusAudioRef = useRef<HTMLAudioElement | null>(null);
 
-  const watchIds = useMemo(() => (view.uid ? [view.uid] : []), [view.uid]);
-  const { presence } = usePresence(watchIds, Boolean(view.uid));
-  const entry = view.uid ? presence[view.uid] : undefined;
-  const isOnline = entry ? entry.online && isPresenceOnline(entry.lastSeenAt) : view.initialOnline;
+  const isOnline = view.initialOnline;
 
   const rawPhotos = view.photos.map((p) => p.src).filter((s): s is string => Boolean(s));
   // Fallback avatar when no photos are present
@@ -187,7 +207,7 @@ export function UserProfileView({ view }: { view: PublicProfileView }) {
                       idx === activePhoto ? "border-[#FF5722] scale-105" : "border-white/50 opacity-70 hover:opacity-100"
                     }`}
                   >
-                    <img src={photo} alt="" className="h-full w-full object-cover" />
+                    <img src={photo} alt={`${view.name}'s photo`} className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -207,10 +227,14 @@ export function UserProfileView({ view }: { view: PublicProfileView }) {
 
             {/* Online Status Pill */}
             <div
-              className="flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold border bg-slate-800/80 text-[#FF5722] border-[#FF5722]/30 backdrop-blur-sm"
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold border backdrop-blur-sm ${
+                isOnline
+                  ? "bg-slate-800/80 text-[#FF5722] border-[#FF5722]/30"
+                  : "bg-slate-800/80 text-white/50 border-white/10"
+              }`}
             >
-              <span className="h-2 w-2 rounded-full bg-[#FF5722] animate-pulse" />
-              <span>Online</span>
+              <span className={`h-2 w-2 rounded-full ${isOnline ? "bg-[#FF5722] animate-pulse" : "bg-white/30"}`} />
+              <span>{isOnline ? "Online" : "Offline"}</span>
             </div>
           </div>
 

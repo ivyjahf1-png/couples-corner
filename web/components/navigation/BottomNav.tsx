@@ -118,7 +118,7 @@ function isTabActive(pathname: string, tab: { href: string; alsoActiveFor?: stri
           className={[
             "flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-full transition-colors",
             /* VIBRANT ORANGE #FF5722 — caption and disc both. */
-            active ? "text-[#FF5722]" : "text-slate-400 hover:text-white",
+            active ? "text-[#FF7A00]" : "text-slate-400 hover:text-white",
           ].join(" ")}
         >
           {/* The icon disc. Active paints the translucent orange wash, a
@@ -129,7 +129,7 @@ function isTabActive(pathname: string, tab: { href: string; alsoActiveFor?: stri
             className={[
               "relative flex h-7 w-7 items-center justify-center rounded-full transition",
               active
-                ? "bg-[#FF5722]/15 ring-1 ring-[#FF5722]/45 shadow-[0_0_12px_rgba(255,87,34,0.35)]"
+                ? "bg-[#FF7A00]/15 ring-1 ring-[#FB923C]/45 shadow-[0_0_12px_rgba(251,146,60,0.35)]"
                 : ""
             ].join(" ")}
           >
@@ -166,9 +166,9 @@ function CentreAction({
           transition={({ type: "spring", stiffness: 500, damping: 30 } as const)}
           className={[
             "flex h-14 w-14 items-center justify-center rounded-full",
-            "bg-[linear-gradient(135deg,#FF5722,_#BF360C)] transition-shadow",
+            "bg-[linear-gradient(135deg,#8B5CF6_via.#7C3AED_to.#4C1D95)] transition-shadow",
             active
-              ? "shadow-[0_0_32px_rgba(255,87,34,0.75),0_0_0_1px_rgba(255,87,34,0.2)]"
+              ? "shadow-[0_0_32px_rgba(139,92,246,0.75),0_0_0_1px_rgba(139,92,246,0.2)]"
               : "shadow-[0_0_24px_rgba(255,87,34,0.5)]",
           ].join(" ")}
         >
@@ -185,7 +185,7 @@ function CentreAction({
         {/* ACTIVE GLowing DOT INDICATOR - subtle pulse when Feed is active */}
         {active && (
           <div
-            className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#FF5722] opacity-0 transition-opacity duration-300 group-active:opacity-100"
+            className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#8B5CF6] opacity-0 transition-opacity duration-300 group-active:opacity-100"
           />
         )}
       </Link>
@@ -224,7 +224,7 @@ function CentreAction({
             is what lets the centre button stand proud of its top edge and the unread
             badge escape its icon. The curved notch at top-centre lets the Feed button
             sit in its own pocket rather than colliding with the bar's top edge. */}
-        <ul className="grid grid-cols-5 items-start rounded-t-[2rem] rounded-b-full border border-purple-500/40 bg-[#0F172A]/90 px-2 py-1.5 shadow-[0_0_24px_rgba(168,85,247,0.35)] backdrop-blur-md">
+        <ul className="grid grid-cols-5 items-start rounded-t-3xl rounded-full border border-white/10 bg-[#161324]/90 px-2 py-1.5 shadow-[0_0_24px_rgba(168,85,247,0.35)] backdrop-blur-xl">
           {LEFT_TABS.map((tab) => (
             <DockTabItem key={tab.href} tab={tab} pathname={pathname} unreadCount={unreadCount} />
           ))}

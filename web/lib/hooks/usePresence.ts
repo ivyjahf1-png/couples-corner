@@ -33,6 +33,11 @@ const POLL_MS = 20_000;
  * `enabled` exists so signed-out pages (the public home feed) can still render
  * a presence dot without ever firing a heartbeat that cannot succeed.
  */
+export interface UsePresenceResult {
+  presence: PresenceMap;
+  isOnline: (userId: string | null | undefined) => boolean;
+}
+
 export function usePresence(userIds: string[], enabled = true) {
   const [presence, setPresence] = useState<PresenceMap>({});
 

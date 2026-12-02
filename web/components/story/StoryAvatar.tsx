@@ -151,7 +151,7 @@ export function StoryAvatar({ userId }: { userId?: string }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={ownLatest.url}
-                    alt=""
+                    alt={ownLatest.authorName ? ownLatest.authorName + "'s story" : "Story"}
                     className="h-full w-full rounded-full object-cover"
                   />
                 )}
@@ -228,7 +228,7 @@ export function StoryAvatar({ userId }: { userId?: string }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={story.url}
-                    alt=""
+                    alt={story.authorName ? story.authorName + "'s story" : "Story"}
                     className="h-full w-full rounded-full object-cover"
                   />
                 )}
